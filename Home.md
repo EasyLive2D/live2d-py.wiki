@@ -1,5 +1,14 @@
 live2d-py 是一个 Python C Extension 实现的 Live2D 拓展库。
 
+## 使用说明
+Cubism 2.0 模型使用接口见 [package/live2d/v2/live2d.pyi](https://github.com/Arkueid/live2d-py/tree/v2/package/live2d/v2/live2d.pyi)。
+
+Cubism 3.0（含4.0） 模型使用接口见 [package/live2d/v3/live2d.pyi](https://github.com/Arkueid/live2d-py/tree/main/package/live2d/v3/live2d.pyi)。
+
+具体与图形库结合的用例示例见 [package](https://github.com/Arkueid/live2d-py/tree/main/package/) 文件夹。
+
+## 版本及平台支持
+
 | `live2d-py` | 支持的live2d模型        | 实现                | 支持的Python版本                           | 支持平台                     |
 |-------------|--------------------|-------------------|---------------------------------------|--------------------------|
 | `live2d.v2` | Cubism 2.1 以及更早的版本 | 纯 Python 实现       | 支持 `32` / `64` 位，支持`Python 3.0` 及以上版本 | Winodws、Linux、MacOS（理论上） |                                                       |
