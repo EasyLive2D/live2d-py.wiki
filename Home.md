@@ -16,6 +16,6 @@ Cubism 3.0（含4.0） 模型使用接口见 [package/live2d/v3/live2d.pyi](http
 
 注：
 
-* `live2d.v2` 由 Cubism Web SDK 转写为纯 Python，尚未使用 numpy 等优化的库，性能有待提升。对 live2d 实现原理感兴趣的同学可以查看 `live2d.v2` 的源码（比较乱）
+* `live2d.v2` 由 Cubism Web SDK 转写为纯 Python，尚未优化，性能有待提升。对 live2d 实现原理感兴趣的同学可以查看 `live2d.v2` 的源码（比较乱）
 * Cubism 2.X 导出的模型：文件名格式常为 `XXX.moc`，`XXX.model.json`，`XXX.mtn`
 * Cubism 3.0 及以上导出的模型：文件名格式常为 `XXX.moc3`，`XXX.model3.json`, `XXX.motion3.json`
