@@ -25,8 +25,6 @@ def GetModelHomeDir(self) -> str: ...
 ```
 ## 表情控制
 
-`live2d.v3.Model` 增加以下功能，同时移除 `SetDefaultExpression` 和 `SetFadeOutExpression`：
-
 `Model.SetExpression(expId: str)`：覆盖所有通过`Add`添加的表情
 
 `Model.SetRandomExpression() -> str`：同上
