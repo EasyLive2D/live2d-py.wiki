@@ -1,5 +1,7 @@
 `live2d.v3.Model` 将 `live2d.v3.LAppModel` 的诸多方法拆分为多个子方法，并提供了更多功能。
 
+示例代码：[main_pygame_fine_grained.py](https://github.com/Arkueid/live2d-py/blob/main/package/main_pygame_fine_grained.py)
+
 ## 加载模型
 
 创建 `Model` 实例前应当先初始化 live2d。
@@ -9,7 +11,7 @@ from live2d.v3 import init, Model
 init()
 ```
 
-创建 `Model` 实例并加载模型。
+### 创建 `Model` 实例并加载模型。
 
 ```python
 model = Model()
@@ -21,8 +23,54 @@ model.LoadModelJson("path/to/model3.json")
 
 调用 `LoadModelJson` 后，可以调用以下函数获取模型的基本信息：
 ```python
-def GetModelHomeDir(self) -> str: ...
+def GetParameterIds(self) -> list[str]: ...
+
+def GetParameterValue(self, index: int) -> float: ...
+
+def GetParameterMaximumValue(self, index: int) -> float: ...
+
+def GetParameterMinimumValue(self, index: int) -> float: ...
+
+def GetParameterDefaultValue(self, index: int) -> float: ...
+
+def GetMvp(self) -> list[float]: ...
+
+def GetMotions(self) -> dict[str, list[dict[str, str]]]: ...
+
+def GetPartIds(self) -> list[str]: ...
+
+def GetDrawableIds(self) -> list[str]: ...
+
+def GetExpressions(self) -> list[str, str]: ...
+
+def GetCanvasSize(self) -> tuple[float, float]: ...
+
+def GetCanvasSizePixel(self) -> tuple[float, float]: ...
+
+def GetPixelsPerUnit(self) -> float: ...
+
 ```
+
+## 渲染/显示模型
+在 `LoadModelJson` 后，绘制模型需要为模型创建内部 `Renderer`：`Model.CreateRenderer(maskBufferCount=2)`。
+
+* `CreateRenderer` 必须在 OpenGL 上下启用后调用
+* `Draw` 必须在 `CreateRenderer` 后调用
+
+```python
+makeContextCurrent() # 创建 OpenGL 上下文
+
+model.CreateRenderer(2)
+
+...
+
+# 渲染循环
+while running:
+    live2d.clearBuffer()
+    model.Draw()
+    ...
+```
+
 ## 表情控制
 
 `Model.SetExpression(expId: str)`：覆盖所有通过`Add`添加的表情
