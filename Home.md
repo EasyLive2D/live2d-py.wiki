@@ -1,3 +1,5 @@
+本 Wiki 编辑权限对所有人开放，欢迎大家前来编写修改使用说明、分享使用技巧、更多玩法~[Wiki贡献者](https://github.com/Arkueid/live2d-py/wiki/Contributors)
+
 live2d-py 是一个 Python C Extension 实现的 Live2D 库。  
 
 live2d-py 使用 CMake 构建项目，主要模块包括：OpenGL API 管理库 `Glad`、 Cubism Live2D 官方发布的 `Core` 和 `Native Framework`，基于官方 `Sample` 魔改的 `Main`模块，和 Python 对前三者的封装 `Wrapper`模块。
