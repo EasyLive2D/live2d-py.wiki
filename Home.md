@@ -1,4 +1,6 @@
-本 Wiki 编辑权限对所有人开放，欢迎大家前来编写修改使用说明、分享使用技巧、更多玩法~[Wiki贡献者](https://github.com/Arkueid/live2d-py/wiki/Contributors)
+本 Wiki 编辑权限对所有人开放，欢迎大家前来编写修改使用说明、分享使用技巧、更多玩法~
+
+可以自行签名=>[Wiki贡献者](https://github.com/Arkueid/live2d-py/wiki/Contributors)
 
 live2d-py 是一个 Python C Extension 实现的 Live2D 库。  
 
