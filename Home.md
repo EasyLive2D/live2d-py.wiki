@@ -13,7 +13,7 @@ Cubism 2.0 模型使用接口见 [package/live2d/v2/live2d.pyi](https://github.c
 
 Cubism 3.0（含4.0） 模型使用接口见 [package/live2d/v3/live2d.pyi](https://github.com/Arkueid/live2d-py/tree/main/package/live2d/v3/live2d.pyi)。
 
-具体与图形库结合的用例示例见 [package](https://github.com/Arkueid/live2d-py/tree/main/package/) 文件夹。
+具体与图形库结合的用例示例见 [examples](https://github.com/Arkueid/live2d-py/tree/main/examples/) 文件夹。
 
 ## Python 版本及平台
 
