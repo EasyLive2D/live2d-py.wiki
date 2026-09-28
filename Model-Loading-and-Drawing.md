@@ -69,6 +69,25 @@ model.LoadModelJson("./Resources/Haru/Haru.model3.json", create_renderer=False)
 model.CreateRenderer(maskBufferCount=2)  # maskBufferCount defaults to 1
 ```
 
+### Loading from an in-memory JSON string
+
+If the JSON content is already in memory (e.g. read from a zip/network/database), use `LoadFromJsonString` — no need to write a temporary file first:
+
+```python
+with open("./Resources/Haru/Haru.model3.json", encoding="utf-8") as f:
+    text = f.read()
+
+model = live2d.Model()
+# root_path is the asset root directory (optional, defaults to the current working
+# directory); a missing trailing separator is added automatically
+model.LoadFromJsonString(text, "./Resources/Haru", create_renderer=False)
+model.CreateRenderer(maskBufferCount=2)  # call after creating the OpenGL context
+
+print(model.Version())  # 3 or 2 — auto-detected from the moc magic bytes, same as LoadModelJson
+```
+
+Path rules: the asset paths inside the JSON (`Moc`, `Textures`, `Motions`, `Expressions`, `Physics`, `Pose`, ...) are **guaranteed by the caller to be directly readable** — absolute paths are used as-is; relative paths are resolved against `root_path`. A `ValueError` is raised when the JSON cannot be parsed, or the moc file is missing / has a wrong magic.
+
 ## 5. Set the Size
 Call the `Model`'s `Resize` method whenever the window size changes. **On initial load, call it once even if the size hasn't changed; otherwise the model may display with a wrong scale and hit testing will be misaligned.**
 ```python
