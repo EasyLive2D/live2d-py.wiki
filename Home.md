@@ -12,6 +12,8 @@ live2d-py 使用 CMake 构建项目，主要模块包括：OpenGL API 管理库 
 
 ## 使用说明
 
+**live2d模块只为单线程使用设计，请勿在多个线程中操作live2d.Model**
+
 自 `1.0.0` 起，**Cubism 2.1 与 Cubism 3.0（含 4.0）模型由同一个类 `live2d.Model` 加载**，加载时根据模型 json 自动识别版本：
 
 ```python
