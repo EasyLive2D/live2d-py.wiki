@@ -14,7 +14,6 @@ package\live2d
 |   |-- canvas.py          # canvas utility
 |   |-- image.py           # image utility
 |   `-- opengl_functions.py
-`-- v2                     # pure-Python Cubism 2.x implementation (deprecated, use live2d.Model)
 ```
 
 Notes:
@@ -37,7 +36,7 @@ live2d-py
 
 Module descriptions:
 
-* `Live2D/V2`: the C++ port of Cubism 2.1 (v2cpp, transcribed from the pure-Python version), static library `Live2D::V2`
+* `Live2D/V2`: the C++ port of Cubism 2.1 (v2cpp), static library `Live2D::V2`
 * `Live2D/V3`: Cubism 3.0+ (Cubism Native SDK), containing `Live2D::V3Core` (prebuilt Core), `Live2D::V3Framework`, `Live2D::V3`
 * `Live2D/Common`: shared logging and the unified model interface `Live2D::IModel` (`Version()`/`IsV2()`/`IsV3()`, both wrappers hold an `IModel*`)
 * `Live2D/Glad`: OpenGL loader

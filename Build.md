@@ -1,7 +1,7 @@
 ## Dependencies
 
 - cmake (>= 3.26)
-- gcc / msvc (C++17)
+- gcc / msvc (C++20)
 - Python >= 3.11 (with the Development component)
   - Windows: keep the default options when installing Python (development files ship with the installer)
   - Linux: e.g. on Debian `sudo apt install python3-dev`
@@ -77,4 +77,4 @@ cmake -DV2CPP_DEBUG=ON -S . -B build
 
 Cubism 2.1 models are implemented as a C++ port (v2cpp), already merged into the unified `live2d.Model` and built together with the `Live2DWrapper` target — no extra steps required.
 
-The pure-Python `live2d.v2` is deprecated (no build needed, but slower; use `live2d.Model` instead).
+The pure-Python `live2d.v2` has been removed; use `live2d.Model` instead.

@@ -31,7 +31,7 @@ print(model.IsV3())      # True / False
 ```
 
 - Cubism 2.1 模型由 C++ 移植（v2cpp）实现，性能远优于纯 Python 版本
-- 纯 Python 的 `live2d.v2` 已废弃（导入时打印提示），请改用 `live2d.Model`
+- 纯 Python 的 `live2d.v2` 已被移除，请改用 `live2d.Model`
 - 完整接口提示见 [package/live2d/_live2d.pyi](https://github.com/EasyLive2D/live2d-py/tree/main/package/live2d/_live2d.pyi)
 
 具体与图形库结合的用例示例见 [examples](https://github.com/EasyLive2D/live2d-py/tree/main/examples/) 文件夹。

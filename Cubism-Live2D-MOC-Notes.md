@@ -31,7 +31,7 @@ UvMap holds texture coordinates as a float array: `[float1, float2, float3, floa
 
 IndexArray is the vertex draw-order index array (used to build triangle primitives; see OpenGL drawing); PivotPoints are the vertices — a series of 2D coordinate points defining the current Part's shape on the canvas.
 
-Notably, if the current Part contains a `BDBoxGrid` (the name comes from the Cubism 2.1 SDK), i.e. a warp deformer, then the PivotPoints no longer hold the actual on-canvas vertex coordinates, but relative u/v coordinates on the grid defined by that deformer, which must be transformed to obtain the actual canvas coordinates. See [live2d.v2.core.deformer.warp_deformer](https://github.com/EasyLive2D/live2d-py/blob/main/package/live2d/v2/core/deformer/warp_deformer.py) for the specific algorithm.
+Notably, if the current Part contains a `BDBoxGrid` (the name comes from the Cubism 2.1 SDK), i.e. a warp deformer, then the PivotPoints no longer hold the actual on-canvas vertex coordinates, but relative u/v coordinates on the grid defined by that deformer, which must be transformed to obtain the actual canvas coordinates. See [Live2D/V2/src/Core/WarpDeformer.cpp](https://github.com/EasyLive2D/live2d-py/blob/main/Live2D/V2/src/Core/WarpDeformer.cpp) for the specific algorithm.
 
 ## Deformer
 
@@ -103,4 +103,4 @@ D_A.00 above must pass through the coordinate transforms of Roughunselected Text
 
 For an initial implementation, the param values can be ignored and the first set of PivotPoints data used directly.
 
-The two deformer algorithms above are quite complex and form the core of the entire live2d framework. The algorithm parts mainly live in `live2d.v2.core.warp_deformer` and `rotation_deformer`'s `setupInterpolate`, `setupTransform`, and `transformPoints`.
+The two deformer algorithms above are quite complex and form the core of the entire live2d framework. The algorithm parts mainly live in [WarpDeformer.cpp](https://github.com/EasyLive2D/live2d-py/blob/main/Live2D/V2/src/Core/WarpDeformer.cpp) and [RotationDeformer.cpp](https://github.com/EasyLive2D/live2d-py/blob/main/Live2D/V2/src/Core/RotationDeformer.cpp) (`SetupInterpolate`, `SetupTransform`, and `TransformPoints`).

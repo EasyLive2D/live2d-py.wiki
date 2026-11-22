@@ -32,7 +32,7 @@ UvMap 是纹理坐标，它是一个浮点数数组： [float1, float2, float3,
 
 IndexArray 是顶点的绘制顺序索引数组（用于构成图元三角形，参考 OpenGL 绘制）；PivotPoints 是顶点，也就是定义了当前 Part 在画布上形状的一系列二维坐标点。
 
-值得注意的是，如果当前 Part 中包含了 `BDBoxGrid`（名称来自 Cubism 2.1 SDK），也就是扭曲变形器，那么 PivotPoints 中将不再是顶点在画布上的实际坐标，而是在该变形器所定义的网格上的 u、v 相对坐标，需要进行转换才能得到画布上的实际坐标。具体算法可以查看 [live2d.v2.core.deformer.warp_deformer](https://github.com/EasyLive2D/live2d-py/blob/main/package/live2d/v2/core/deformer/warp_deformer.py)。
+值得注意的是，如果当前 Part 中包含了 `BDBoxGrid`（名称来自 Cubism 2.1 SDK），也就是扭曲变形器，那么 PivotPoints 中将不再是顶点在画布上的实际坐标，而是在该变形器所定义的网格上的 u、v 相对坐标，需要进行转换才能得到画布上的实际坐标。具体算法可以查看 [Live2D/V2/src/Core/WarpDeformer.cpp](https://github.com/EasyLive2D/live2d-py/blob/main/Live2D/V2/src/Core/WarpDeformer.cpp)。
 
 ## Deformer
 
@@ -105,5 +105,5 @@ Live2D 2.0 只有两种变形器，旋转变形器（Rotation Deformer，数据�
 
 初步实现可以不考虑 param 的值，直接使用 PivotPoints 的第一组数据。
 
-上面两种变形器的变形算法是比较复杂的，也是整个 live2d 框架中最核心的部分。算法部分主要在 live2d.v2.core.warp_deformer 和 rotation_deformer 的 setupInterpolate、setupTransform 和 transformPoints 中。
+上面两种变形器的变形算法是比较复杂的，也是整个 live2d 框架中最核心的部分。算法部分主要在 [WarpDeformer.cpp](https://github.com/EasyLive2D/live2d-py/blob/main/Live2D/V2/src/Core/WarpDeformer.cpp) 和 [RotationDeformer.cpp](https://github.com/EasyLive2D/live2d-py/blob/main/Live2D/V2/src/Core/RotationDeformer.cpp) 的 SetupInterpolate、SetupTransform 和 TransformPoints 中。
 

@@ -29,7 +29,7 @@ print(model.IsV3())      # True / False
 ```
 
 - Cubism 2.1 models are implemented as a C++ port (v2cpp), far more performant than the pure-Python version
-- The pure-Python `live2d.v2` is deprecated (prints a notice on import); use `live2d.Model` instead
+- The pure-Python `live2d.v2` has been removed; use `live2d.Model` instead
 - See [package/live2d/_live2d.pyi](https://github.com/EasyLive2D/live2d-py/tree/main/package/live2d/_live2d.pyi) for the complete interface stubs
 
 Usage examples combining with various graphics libraries can be found in the [examples](https://github.com/EasyLive2D/live2d-py/tree/main/examples/) folder.
